@@ -1,0 +1,94 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0b0d10;
+  --ink-soft: #14171b;
+  --panel: #1a1d21;
+  --chrome-lo: #3a3d42;
+  --chrome-hi: #f2f3f5;
+  --crimson: #d0263b;
+  --crimson-deep: #7a0f1e;
+  --gold: #c9a227;
+  --gold-hi: #f4d873;
+  --text: #eceef0;
+  --text-dim: #9aa0a8;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-ui {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+.text-metal {
+  background: linear-gradient(115deg, #6d7076 0%, #f2f3f5 30%, #adb1b8 50%, #f2f3f5 65%, #3a3d42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-foil {
+  background: linear-gradient(115deg, var(--gold) 0%, var(--gold-hi) 40%, var(--crimson) 60%, var(--crimson-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.panel-hover {
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+.panel-hover:hover {
+  border-color: rgba(208, 38, 59, 0.45);
+  transform: translateY(-2px);
+}
+
+.swipe-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
+}
+.swipe-row::-webkit-scrollbar {
+  height: 6px;
+}
+.swipe-row::-webkit-scrollbar-thumb {
+  background: var(--chrome-lo);
+  border-radius: 999px;
+}
+.swipe-item {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
